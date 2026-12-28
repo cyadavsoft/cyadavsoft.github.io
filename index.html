@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..115,400..700;1,100,400&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="bar">
@@ -45,16 +45,18 @@
   </div>
 </section>
 <section class="p tint" id="research">
-  <h2>Research</h2>
   <div class="outline">
-    <a class="start" href="#setup"><img src="media/setup.jpg" alt=""><span>Experimental setup</span></a>
-    <ol>
-      <li><a href="#glass"><img src="img/outline-glass.jpg" alt=""><span>Activity enhances heterogeneous dynamics in 2D granular glasses</span></a></li>
-      <li><a href="#ellipses"><img src="media/ellipses-dimer.jpg" alt=""><span>Ellipses that move sideways pair up</span></a></li>
-      <li><a href="#intruder"><img src="media/intruder.jpg" alt="" style="object-position:50% 85%"><span>A moving intruder combs order into a crowd</span></a></li>
-      <li><a href="#rice"><img src="media/rice.jpg" alt=""><span>Shaken rice forms an active smectic</span></a></li>
-      <li><a href="#deformable"><img src="img/outline-deformable.jpg" alt=""><span>Deformable boundaries introduce long&#8209;range interactions</span></a></li>
-    </ol>
+    <h2>Research</h2>
+    <div>
+      <a href="#setup">Experimental setup</a>
+      <ol>
+        <li><a href="#glass">Activity enhances heterogeneous dynamics in 2D granular glasses</a></li>
+        <li><a href="#ellipses">Ellipses that move sideways pair up</a></li>
+        <li><a href="#intruder">A moving intruder combs order into a crowd</a></li>
+        <li><a href="#rice">Shaken rice forms an active smectic</a></li>
+        <li><a href="#deformable">Deformable boundaries introduce long&#8209;range interactions</a></li>
+      </ol>
+    </div>
   </div>
 </section>
 <section class="p " id="setup">
@@ -93,7 +95,7 @@
 </section>
 <section class="p tint" id="glass">
   <div class="head">
-    <h2>Activity enhances heterogeneous dynamics in 2D granular glasses</h2>
+    <h2 class="num"><span>1</span> Activity enhances heterogeneous dynamics in 2D granular glasses</h2>
     <p class="hl">In the densely packed environment of a glass, any rearrangement requires cooperative moves of several particles. If some of these are polar active, the dynamics are sped up. Does activity only fluidize the system, or are there qualitative differences?</p>
   </div>
   <div class="side" style="--c:31fr 10fr">
@@ -107,7 +109,7 @@
 </section>
 <section class="p tint" id="bursts">
   <div class="head">
-    <h2>Activity enhances heterogeneous dynamics in 2D granular glasses</h2>
+    <h2 class="num"><span>1</span> Activity enhances heterogeneous dynamics in 2D granular glasses</h2>
     <p class="hl">Not only are dynamics faster with activity, but motions occur more sporadically, and in spatially and temporally bigger bursts.</p>
   </div>
   <div class="side" style="--c:8fr 5fr">
@@ -123,7 +125,7 @@
 </section>
 <section class="p " id="ellipses">
   <div class="head">
-    <h2>Ellipses that move sideways pair up</h2>
+    <h2 class="num"><span>2</span> Ellipses that move sideways pair up</h2>
     <p class="hl">Most living things move along their long axis, and most active matter studies mimic this. Together with simulation collaborators, we set out to study active matter in which activity and body axis are misaligned.</p>
   </div>
   <div class="row" style="--n:2">
@@ -135,7 +137,7 @@
   <div class="side" style="--c:7fr 5fr">
     <div class="v" style="--r:1"><video data-auto src="media/intruder.mp4" poster="media/intruder.jpg" width="1012" height="1012"></video></div>
     <div class="t big">
-      <h2>A moving intruder combs order into a crowd</h2>
+      <h2 class="num"><span>3</span> A moving intruder combs order into a crowd</h2>
       <p class="hl">While working with ellipses, I accidentally observed that a large body moving through a medium of anisotropic particles combs orientational order into it.</p>
       <p>This is in addition to the drift (Darwin drift) that is well studied in fluids.</p>
       <p class="note">Shown at 4× speed. With E. Mintah, D. Klotsa and N. Menon, in preparation.</p>
@@ -146,7 +148,7 @@
   <div class="side" style="--c:21fr 10fr">
     <div class="v" style="--r:1.9048"><video data-auto src="media/rice.mp4" poster="media/rice.jpg" width="1280" height="672"></video></div>
     <div class="t">
-      <h2>Shaken rice forms an active smectic</h2>
+      <h2 class="num"><span>4</span> Shaken rice forms an active smectic</h2>
       <p class="hl">Mermin–Wagner fluctuations disallow long-range positional ordering in 2D. Yet rice grains, with their unique shape, are slightly active when shaken and spontaneously form system-size smectic ordering.</p>
       <p>Together with theory collaborators, we are working on understanding fluctuations and defect–dynamics correlations as a function of area fraction and confinement geometry.</p>
       <p class="note">Shown at 2× speed.</p>
@@ -155,7 +157,7 @@
 </section>
 <section class="p tint" id="deformable">
   <div class="head">
-    <h2>Deformable boundaries introduce long&#8209;range interactions</h2>
+    <h2 class="num"><span>5</span> Deformable boundaries introduce long&#8209;range interactions</h2>
     <p class="hl">To introduce long-range interactions into this system, I came up with the idea of a deformable substrate or boundary. I am mentoring an undergraduate on this project for his senior thesis.</p>
   </div>
   <div class="row" style="--n:3">
@@ -197,6 +199,6 @@
     <img src="img/cv-2.png" width="1800" height="2546" loading="lazy" alt="CV page 2: science workshops, interests and activities, and referees. The download has the full text.">
   </div>
 </dialog>
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
 </body>
 </html>

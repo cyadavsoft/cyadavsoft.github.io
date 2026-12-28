@@ -17,7 +17,7 @@
   <nav aria-label="Main">
     <a href="#home">Home</a>
     <a href="#about">About</a>
-    <a href="#setup">Research</a>
+    <a href="#research">Research</a>
     <a href="#contact">Contact</a>
     <a href="Chetan_Yadav_CV.pdf" data-cv aria-haspopup="dialog">CV</a>
   </nav>
@@ -28,7 +28,7 @@
     <h1>Chetan Yadav</h1>
     <p class="lead">I design particles, shake them, and study the collective behavior that emerges.</p>
     <p>PhD candidate in physics at the University of Massachusetts Amherst, working with Prof. Narayanan Menon on experiments in granular active matter.</p>
-    <p class="btns"><a class="btn" href="#setup">Watch the experiments</a> <a class="btn line" href="Chetan_Yadav_CV.pdf" data-cv aria-haspopup="dialog">CV</a></p>
+    <p class="btns"><a class="btn" href="#research">Watch the experiments</a> <a class="btn line" href="Chetan_Yadav_CV.pdf" data-cv aria-haspopup="dialog">CV</a></p>
   </div>
   <div class="clip"><div class="cell"><video id="heroVideo" src="media/intruder.mp4" poster="media/intruder.jpg" muted loop playsinline preload="metadata" aria-label="A large triangular body moves up through a circular cell packed with white elongated grains, leaving them lined up behind it"></video></div></div>
   <button id="heroToggle" type="button" aria-controls="heroVideo">Pause video</button>
@@ -42,6 +42,19 @@
       <p>Before UMass I completed an integrated BS–MS in physics at the National Institute of Science Education and Research, India, simulating binary colloidal mixtures.</p>
       <p>Outside the lab I compete in ballroom DanceSport, and I enjoy hiking and photography.</p>
     </div>
+  </div>
+</section>
+<section class="p tint" id="research">
+  <h2>Research</h2>
+  <div class="outline">
+    <a class="start" href="#setup"><img src="media/setup.jpg" alt=""><span>Experimental setup</span></a>
+    <ol>
+      <li><a href="#glass"><img src="img/outline-glass.jpg" alt=""><span>Activity enhances heterogeneous dynamics in 2D granular glasses</span></a></li>
+      <li><a href="#ellipses"><img src="media/ellipses-dimer.jpg" alt=""><span>Ellipses that move sideways pair up</span></a></li>
+      <li><a href="#intruder"><img src="media/intruder.jpg" alt="" style="object-position:50% 85%"><span>A moving intruder combs order into a crowd</span></a></li>
+      <li><a href="#rice"><img src="media/rice.jpg" alt=""><span>Shaken rice forms an active smectic</span></a></li>
+      <li><a href="#deformable"><img src="img/outline-deformable.jpg" alt=""><span>Deformable boundaries introduce long&#8209;range interactions</span></a></li>
+    </ol>
   </div>
 </section>
 <section class="p " id="setup">
@@ -168,7 +181,7 @@
 </main>
 <div class="pager" role="group" aria-label="Pages">
   <button id="prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
-  <span id="count" aria-live="polite">1 / 10</span>
+  <span id="count" aria-live="polite">1 / 11</span>
   <button id="next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
 </div>
 <dialog id="cv" aria-labelledby="cvTitle">

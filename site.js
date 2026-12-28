@@ -8,9 +8,9 @@
   const pager = document.getElementById('pager'), back = document.getElementById('back');
   const links = [...document.querySelectorAll('nav a')];
   const starts = links.map(a => all.findIndex(p => '#' + p.id === a.hash));
-  // The main pages scroll one after another. A project (data-project) is a set of its own,
-  // opened from the research outline and left with "Back to research".
-  const setOf = p => p.dataset.project || '';
+  // The main pages scroll one after another. The setup and projects (data-project) are a second
+  // run of pages, opened at any project from the research outline and left with "Back to research".
+  const setOf = p => p.dataset.project ? 'projects' : '';
   let project = null, pages = [], now = -1;
   let part = 0, tall = 0;                   // how far into the current page, and the height that was measured at
 
@@ -34,7 +34,7 @@
     show(i, add);
   };
   const open = (page, add, smooth) => {             // go to any page, switching sets if needed
-    const from = project;
+    const from = project, last = pages[now]?.dataset.project;
     if (setOf(page) !== project) {
       project = setOf(page);
       pages = all.filter(p => setOf(p) === project);
@@ -45,7 +45,7 @@
     }
     go(pages.indexOf(page), add, smooth);
     if (from !== null && from !== project) {   // keep keyboard users in place
-      (project ? box : box.querySelector(`#research a[href="#${from}"]`) || box).focus({ preventScroll: true });
+      (project ? box : box.querySelector(`#research a[href="#${last}"]`) || box).focus({ preventScroll: true });
     }
   };
   const find = hash => all.find(p => '#' + p.id === hash);
@@ -67,7 +67,7 @@
     if (p) { e.preventDefault(); open(p, setOf(p) !== project, true); }
   });
   addEventListener('hashchange', goHash);
-  addEventListener('popstate', goHash);     // the browser's Back button closes a project
+  addEventListener('popstate', goHash);     // the browser's Back button returns to the outline
 
   // Inside the page the browser scrolls by itself; these keys also work from the menu.
   addEventListener('keydown', e => {

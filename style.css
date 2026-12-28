@@ -88,10 +88,6 @@ figcaption{max-width:78ch}
 .intro{width:42%;position:relative;z-index:2}
 .intro h1{margin-bottom:.35em}
 .lead{font-size:1.65rem;line-height:1.3;font-weight:550}
-.btn{display:inline-block;margin-top:.6rem;padding:.8rem 1.4rem;background:#fff;color:var(--field);font-weight:650;text-decoration:none;border-radius:99px}
-.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
-.btns{display:flex;flex-wrap:wrap;gap:.2rem .8rem}
-.btn:hover,.btn.line:hover{background:#111216;color:#fff}
 .clip{position:absolute;inset:0;overflow:hidden}
 /* the circle runs a little off the right edge */
 .cell{--d:min(57vw,calc(100dvh - 4.4rem));position:absolute;right:calc(var(--d)*-.1);top:50%;width:var(--d);height:var(--d);transform:translateY(-50%);border-radius:50%;overflow:hidden}
@@ -109,7 +105,8 @@ figcaption{max-width:78ch}
 .outline{flex:0 1 37rem;min-height:0;display:grid;grid-template-columns:10fr 17fr;grid-template-rows:minmax(0,1fr);gap:3.2rem}
 .outline a{text-decoration:none}
 .outline img{object-fit:cover;background:#0c0c0e}
-.outline a:hover span,.outline a:focus-visible span{text-decoration:underline;text-decoration-thickness:2px}
+.outline span{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.18em}
+.outline a:hover span,.outline a:focus-visible span{color:var(--blue)}
 .outline span{font-size:1.45rem;font-weight:600;line-height:1.25;text-wrap:balance}
 .start{min-height:0;display:flex;flex-direction:column;gap:.6rem;padding:1.1rem 1.2rem .8rem;background:var(--bg)}
 .start span{order:-1;text-align:right}

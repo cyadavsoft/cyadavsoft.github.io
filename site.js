@@ -8,7 +8,7 @@
     for (const group of box.querySelectorAll('.row:not(.parts), #setup .side, #bursts .side, #contact .side')) {
       const page = group.closest('.p');
       let last = page;
-      [...group.children].slice(1).forEach((part, k) => {
+      [...group.children].slice(page.id === 'contact' ? 2 : 1).forEach((part, k) => {   // the first photo stays with the contact details
         const extra = page.cloneNode(false), holder = group.cloneNode(false);
         extra.id = `${page.id}-${k + 2}`;
         holder.append(part);

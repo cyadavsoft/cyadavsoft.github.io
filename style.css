@@ -1,4 +1,4 @@
-/* Each .p is one full-screen page. rem scales with the window, and videos take whatever height the text leaves.
+/* Each .p fills the window and they scroll one after another; on phones they are as long as their content. rem scales with the window, and videos take whatever height the text leaves.
    Blue and red are the track colours in the lab videos: red = active, blue = passive. */
 :root{color-scheme:light dark;
   --bg:light-dark(#fff,#0f1014);--tint:light-dark(#ececea,#1a1b21);--ink:light-dark(#111216,#f1f1ef);--soft:light-dark(#50525b,#b3b5be);
@@ -28,11 +28,7 @@ nav a{flex:none;padding:.7rem 0 .5rem;border-bottom:3px solid transparent;font-w
 nav a:hover,nav a[aria-current]{border-color:#fff}
 .bar :focus-visible,.pager :focus-visible,.field :focus-visible{outline-color:#fff;outline-offset:-3px}
 .pager{position:absolute;top:0;right:max(4vw,calc((100vw - 74rem)/2));height:3.5rem;min-height:48px;display:flex;align-items:center;gap:.4rem;color:#fff;font-weight:550}
-.pager button{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:inherit}
-.pager button:hover:not(:disabled){background:#fff;color:var(--field)}
-.pager button:disabled{opacity:.35;cursor:default}
-.pager svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.pager a{order:-1;margin-right:.4rem;padding:.55rem 1.1rem;border-radius:99px;background:#fff;color:var(--field);font-weight:650;text-decoration:none}
+.pager a{padding:.55rem 1.1rem;border-radius:99px;background:#fff;color:var(--field);font-weight:650;text-decoration:none}
 .pager a:hover{background:#111216;color:#fff}
 [hidden]{display:none!important}
 
@@ -51,9 +47,9 @@ nav a:hover,nav a[aria-current]{border-color:#fff}
 .sheets:focus-visible{outline:0}
 .sheets img{width:calc(min(100%,52rem)*var(--z,1));max-width:none;height:auto;margin:0 auto 1.2rem;background:#fff}
 
-main{display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
-main::-webkit-scrollbar,nav::-webkit-scrollbar{display:none}
-.p{flex:0 0 100%;height:100%;position:relative;overflow:hidden auto;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:2.4rem max(4vw,calc((100% - 74rem)/2));background:var(--bg)}
+main{position:relative;display:flex;flex-direction:column;overflow:hidden auto}
+nav::-webkit-scrollbar{display:none}
+.p{flex:none;height:max(100%,45rem);position:relative;overflow:hidden auto;display:flex;flex-direction:column;justify-content:center;padding:2.4rem max(4vw,calc((100% - 74rem)/2));background:var(--bg)}
 .p.tint{background:var(--tint)}
 .p.black{background:#0c0c0e;color:#f4f4f2;--soft:#b3b5be;--blue:#8d97ff}
 .p.field{background:var(--field);color:#fff}
@@ -96,10 +92,10 @@ figcaption{max-width:78ch}
 .mail{font-size:2.6rem;font-weight:600;letter-spacing:-.015em}
 .in{font-size:1.25rem;font-weight:600}
 /* last page: contact details, photo and steam engine, with the captions on one line */
-[id^=contact] .side{gap:2.4rem}
-[id^=contact] .v{align-content:end}
-[id^=contact] figcaption{min-height:5.6em}
-[id^=contact] .mail{font-size:1.95rem}
+#contact .side{gap:2.4rem}
+#contact .v{align-content:end}
+#contact figcaption{min-height:5.6em}
+#contact .mail{font-size:1.95rem}
 
 /* research outline; the project pages carry the same numbers */
 .outline{flex:0 1 37rem;min-height:0;display:grid;grid-template-columns:10fr 17fr;grid-template-rows:minmax(0,1fr);gap:3.2rem}
@@ -147,14 +143,14 @@ figcaption{max-width:78ch}
   .clip{position:static;overflow:visible}
   .cell{--d:min(84vw,42dvh);position:relative;right:auto;top:auto;transform:none;margin:1rem auto 0;flex:none}
   .mail{font-size:1.8rem}
-  [id^=contact] .side{display:grid;grid-template-columns:13fr 10fr;grid-template-rows:auto minmax(0,1fr);gap:1.2rem;flex:1 1 0}
-  [id^=contact] .t{grid-column:1/-1}
+  #contact .side{display:grid;grid-template-columns:13fr 10fr;grid-template-rows:auto minmax(0,1fr);gap:1.2rem;flex:1 1 0}
+  #contact .t{grid-column:1/-1}
 }
-/* no room beside the menu: page controls go in a bar at the bottom */
+/* no room beside the menu: "Back to research" goes in a bar at the bottom */
 @media(max-width:860px){
   body{grid-template-rows:auto minmax(0,1fr) auto}
   .pager{position:static;justify-content:space-between;padding-inline:4vw;background:var(--field)}
-  .pager a{order:0;margin-inline:auto}
+  .pager a{margin-inline:auto}
 }
 @media(max-width:620px){
   nav{gap:1.1rem;font-size:15px}
@@ -162,16 +158,8 @@ figcaption{max-width:78ch}
   .sheets{padding:.6rem}
   .cell{--d:min(84vw,32dvh)}
   .rig{min-height:7.8rem}
-  .side>.v,.side figure{min-height:9rem}
   .t p{margin-bottom:.5em}
-  #setup .side,[id^=setup-] .side,[id^=contact] .side{display:flex}
-  [id^=contact] figure{justify-content:center}
-  [id^=contact] figure .v{flex:0 1 calc(92vw/var(--r))}
-  [id^=contact] figcaption{min-height:0}
-  .row:not(.parts){display:flex;flex-direction:column;flex:1 0 auto;gap:1.2rem}
-  .row:not(.parts) figure{display:flex;flex-direction:column;flex:1 0 auto;gap:.5rem}
-  .row .v{flex:1 0 11rem}
-  .lab{flex:1 0 auto}
+  #contact figcaption{min-height:0}
   .parts{grid-template-rows:5.5rem auto;column-gap:.6rem!important;row-gap:.4rem}
   .parts figcaption{font-size:.87rem}
 }
@@ -181,4 +169,16 @@ figcaption{max-width:78ch}
   .sketch,.outline li img{height:min(4.4rem,8.6dvh)}
   .outline li a{gap:.8rem;padding:.5rem 0}
   .start{gap:.8rem;padding:.5rem 0}
+}
+/* phones: pages take their natural length and videos the full width */
+@media(max-width:620px) and (max-aspect-ratio:1/1){
+  .p:not(#home){flex:none;height:auto;overflow:visible;padding-block:2rem}
+  .p[data-project]{min-height:100%}
+  #contact .side,#setup .side,.side,.row:not(.parts){display:flex;flex-direction:column;flex:none;gap:1.6rem}
+  .side figure,.row:not(.parts) figure,.lab{display:flex;flex-direction:column;flex:none;min-height:0;gap:.6rem}
+  .side figcaption{padding-top:0}
+  .side .v,.side>.v,.side figure .v,.row .v{container-type:normal;display:block;flex:none;min-height:0}
+  .v>*{width:min(100%,calc(66dvh*var(--r)))}
+  .rig{flex:none;height:auto}
+  .tile{height:5.5rem}
 }

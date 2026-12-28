@@ -124,17 +124,23 @@
   const onScreen = new Set();  // videos currently in view
   if (still) stopped.add(hero);
 
-  const play = v => v.play().catch(() => {});
+  // On phones the videos start without controls: a tap brings them up, and they are gone again once the
+  // video has left the screen. If the phone refuses to autoplay, the controls show so it can be started.
+  const bare = v => { if (v !== hero && !still && !stopped.has(v)) v.controls = !phone.matches; };
+  const play = v => v.play().catch(e => { if (v !== hero && e.name === 'NotAllowedError') v.controls = true; });
   const seen = new IntersectionObserver(entries => {
     for (const { target: v, isIntersecting } of entries) {
       if (isIntersecting) { onScreen.add(v); if (!still && !stopped.has(v)) play(v); }
-      else { onScreen.delete(v); v.pause(); }
+      else { onScreen.delete(v); v.pause(); bare(v); }
     }
   }, { threshold: 0.15 });
 
   for (const v of document.querySelectorAll('video[data-auto]')) {
     v.muted = v.loop = v.playsInline = v.controls = true;
     v.preload = 'none';
+    bare(v);
+    v.addEventListener('click', () => { if (!v.controls) { v.controls = true; if (v.paused) play(v); } });
+    phone.addEventListener('change', () => bare(v));
     v.setAttribute('aria-label', v.closest('figure')?.querySelector('figcaption b')?.textContent
       || v.closest('section').querySelector('h2').textContent);
     seen.observe(v);

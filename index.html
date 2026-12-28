@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..115,400..700;1,100,400&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="bar">
@@ -57,7 +57,7 @@
     </ol>
   </div>
 </section>
-<section class="p " id="setup">
+<section class="p " id="setup" data-project="setup">
   <div class="head">
     <div><h2>The experimental setup is a vertically vibrated cell</h2><p>The particles interact only locally, or at long range only at high densities, so we can separate out the more commonly studied hydrodynamic effects.</p></div>
     <p class="hl">It serves as a great setup to model a variety of granular states of matter. I design particles by 3D modelling, with different shape, size, activity and shape–activity symmetry, to control their local interactions.</p>
@@ -93,7 +93,7 @@
     <figure><div class="v" style="--r:1"><video data-auto src="media/setup.mp4" poster="media/setup.jpg" width="800" height="800"></video></div><figcaption><b>Top view of the cell.</b> 3D-printed discs vibrated from below. <span class="r">Red tracks</span> are polar active discs, which travel along their own direction. <span class="b">Blue tracks</span> are passive discs, which wander.</figcaption></figure>
   </div>
 </section>
-<section class="p tint" id="glass">
+<section class="p tint" id="glass" data-project="glass">
   <div class="head">
     <h2 class="num"><span>1</span> Activity enhances heterogeneous dynamics in 2D granular glasses</h2>
     <p class="hl">In the densely packed environment of a glass, any rearrangement requires cooperative moves of several particles. If some of these are polar active, the dynamics are sped up. Does activity only fluidize the system, or are there qualitative differences?</p>
@@ -107,7 +107,7 @@
     </div>
   </div>
 </section>
-<section class="p tint" id="bursts">
+<section class="p tint" id="bursts" data-project="glass">
   <div class="head">
     <h2 class="num"><span>1</span> Activity enhances heterogeneous dynamics in 2D granular glasses</h2>
     <p class="hl">Not only are dynamics faster with activity, but motions occur more sporadically, and in spatially and temporally bigger bursts.</p>
@@ -123,7 +123,7 @@
     </div>
   </div>
 </section>
-<section class="p " id="ellipses">
+<section class="p " id="ellipses" data-project="ellipses">
   <div class="head">
     <h2 class="num"><span>2</span> Ellipses that move sideways pair up</h2>
     <p class="hl">Most living things move along their long axis, and most active matter studies mimic this. Together with simulation collaborators, we set out to study active matter in which activity and body axis are misaligned.</p>
@@ -133,7 +133,7 @@
     <figure><div class="v" style="--r:1"><video data-auto src="media/ellipses-many.mp4" poster="media/ellipses-many.jpg" width="800" height="800"></video></div><figcaption><b>Changing partners.</b> Dimers exchange partners when they scatter off nearby unpaired ellipses, and we see novel phases as we vary the area fraction.</figcaption></figure>
   </div>
 </section>
-<section class="p black" id="intruder">
+<section class="p black" id="intruder" data-project="intruder">
   <div class="side" style="--c:7fr 5fr">
     <div class="v" style="--r:1"><video data-auto src="media/intruder.mp4" poster="media/intruder.jpg" width="1012" height="1012"></video></div>
     <div class="t big">
@@ -144,7 +144,7 @@
     </div>
   </div>
 </section>
-<section class="p " id="rice">
+<section class="p " id="rice" data-project="rice">
   <div class="side" style="--c:21fr 10fr">
     <div class="v" style="--r:1.9048"><video data-auto src="media/rice.mp4" poster="media/rice.jpg" width="1280" height="672"></video></div>
     <div class="t">
@@ -155,7 +155,7 @@
     </div>
   </div>
 </section>
-<section class="p tint" id="deformable">
+<section class="p tint" id="deformable" data-project="deformable">
   <div class="head">
     <h2 class="num"><span>5</span> Deformable boundaries/<wbr>substrate introduce long&#8209;range interactions</h2>
     <p class="hl">To introduce long-range interactions into this system, I came up with the idea of a deformable substrate or boundary. I am mentoring an undergraduate on this project for his senior thesis.</p>
@@ -183,7 +183,7 @@
 </main>
 <div class="pager" role="group" aria-label="Pages">
   <button id="prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
-  <span id="count" aria-live="polite">1 / 11</span>
+  <a id="back" href="#research" hidden>Back to research</a>
   <button id="next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
 </div>
 <dialog id="cv" aria-labelledby="cvTitle">
@@ -199,6 +199,6 @@
     <img src="img/cv-2.png" width="1800" height="2546" loading="lazy" alt="CV page 2: science workshops, interests and activities, and referees. The download has the full text.">
   </div>
 </dialog>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>

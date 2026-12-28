@@ -19,30 +19,52 @@
     }
   }
   const cv = document.getElementById('cv');
-  const pages = [...box.querySelectorAll('.p')];
+  const all = [...box.querySelectorAll('.p')];
   const prev = document.getElementById('prev'), next = document.getElementById('next');
-  const count = document.getElementById('count');
+  const back = document.getElementById('back');
   const links = [...document.querySelectorAll('nav a')];
-  const starts = links.map(a => pages.findIndex(p => '#' + p.id === a.hash));
-  let now = -1;
+  const starts = links.map(a => all.findIndex(p => '#' + p.id === a.hash));
+  // The main pages follow one another. A project (data-project) is a set of its own,
+  // opened from the research outline and left with "Back to research".
+  const setOf = p => p.dataset.project || '';
+  let project = null, pages = [], now = -1;
 
-  const show = i => {                       // update the bar and address for page i
+  const address = (id, add) => {
+    try { history[add ? 'pushState' : 'replaceState'](null, '', '#' + id); } catch {}
+  };
+  const show = (i, add) => {                // update the bar and address for page i
     if (i === now) return;
     now = i;
-    count.textContent = `${i + 1} / ${pages.length}`;
     prev.disabled = i === 0;
     next.disabled = i === pages.length - 1;
-    const active = starts.findLastIndex(s => s >= 0 && s <= i);
+    const at = all.indexOf(pages[i]);
+    const active = starts.findLastIndex(s => s >= 0 && s <= at);
     links.forEach((a, k) => k === active ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    try { history.replaceState(null, '', '#' + pages[i].id); } catch {}
+    if (location.hash !== '#' + pages[i].id) address(pages[i].id, add);
   };
-  const go = i => {
+  const go = (i, add) => {
     i = Math.max(0, Math.min(pages.length - 1, i));
     pages[i].scrollTop = 0;
     box.scrollTo({ left: i * box.clientWidth, behavior: 'instant' });   // turns at once, like a slide
-    show(i);
+    show(i, add);
   };
-  const goHash = () => { const i = pages.findIndex(p => '#' + p.id === location.hash); if (i >= 0 && i !== now) go(i); };
+  const open = (page, add) => {             // go to any page, switching sets if needed
+    const from = project;
+    if (setOf(page) !== project) {
+      project = setOf(page);
+      pages = all.filter(p => setOf(p) === project);
+      all.forEach(p => { p.hidden = setOf(p) !== project; });
+      now = -1;
+      back.hidden = !project;
+      prev.hidden = next.hidden = pages.length < 2;
+    }
+    go(pages.indexOf(page), add);
+    if (from !== null && from !== project) {   // keep keyboard users in place
+      (project ? box : box.querySelector(`#research a[href="#${from}"]`) || box).focus({ preventScroll: true });
+    }
+  };
+  const find = hash => all.find(p => '#' + p.id === hash);
+  const goHash = () => { const p = location.hash ? find(location.hash) : all[0]; if (p && p !== pages[now]) open(p); };
 
   let settle;
   box.addEventListener('scroll', () => {    // swipes
@@ -53,10 +75,11 @@
   next.addEventListener('click', () => go(now + 1));
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
-    const i = a ? pages.findIndex(p => '#' + p.id === a.hash) : -1;
-    if (i >= 0) { e.preventDefault(); go(i); }
+    const p = a && find(a.hash);
+    if (p) { e.preventDefault(); open(p, setOf(p) !== project); }
   });
   addEventListener('hashchange', goHash);
+  addEventListener('popstate', goHash);     // the browser's Back button closes a project
   const fit = new ResizeObserver(() => { if (now >= 0) box.scrollTo({ left: now * box.clientWidth, behavior: 'instant' }); });
   fit.observe(box);
 
@@ -68,7 +91,8 @@
     if (cv.open || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('video')) return;
     if (e.key === ' ' && e.target.closest?.('button, a')) return;
     const dir = { ArrowRight: 1, PageDown: 1, ArrowDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowLeft: -1, PageUp: -1, ArrowUp: -1 }[e.key];
-    if (e.key === 'Home') go(0);
+    if (e.key === 'Escape' && project) back.click();
+    else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(pages.length - 1);
     else if (dir) {
       if (!/Left|Right/.test(e.key) && canScroll(dir)) { pages[now].scrollBy({ top: dir * 120 }); }
@@ -89,7 +113,7 @@
   }, { passive: false });
 
   goHash();
-  if (now < 0) show(0);
+  if (now < 0) open(all[0]);
 
   // ---- CV viewer ----
   // The CV buttons open it inside the site; without this script they lead to the PDF.

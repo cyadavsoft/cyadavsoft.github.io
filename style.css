@@ -27,12 +27,14 @@ nav{display:flex;gap:1.7rem;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;padding:.7rem 0 .5rem;border-bottom:3px solid transparent;font-weight:550;text-decoration:none}
 nav a:hover,nav a[aria-current]{border-color:#fff}
 .bar :focus-visible,.pager :focus-visible,.field :focus-visible{outline-color:#fff;outline-offset:-3px}
-.pager{position:absolute;top:0;right:max(4vw,calc((100vw - 74rem)/2));height:3.5rem;min-height:48px;display:flex;align-items:center;gap:.4rem;color:#fff;font-weight:550;font-variant-numeric:tabular-nums}
+.pager{position:absolute;top:0;right:max(4vw,calc((100vw - 74rem)/2));height:3.5rem;min-height:48px;display:flex;align-items:center;gap:.4rem;color:#fff;font-weight:550}
 .pager button{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:inherit}
 .pager button:hover:not(:disabled){background:#fff;color:var(--field)}
 .pager button:disabled{opacity:.35;cursor:default}
 .pager svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.pager span{min-width:4em;text-align:center}
+.pager a{order:-1;margin-right:.4rem;padding:.55rem 1.1rem;border-radius:99px;background:#fff;color:var(--field);font-weight:650;text-decoration:none}
+.pager a:hover{background:#111216;color:#fff}
+[hidden]{display:none!important}
 
 /* CV viewer, opened over the page */
 #cv{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--field);color:#fff;overflow:hidden}
@@ -151,8 +153,13 @@ figcaption{max-width:78ch}
   [id^=contact] .side{display:grid;grid-template-columns:13fr 10fr;grid-template-rows:auto minmax(0,1fr);gap:1.2rem;flex:1 1 0}
   [id^=contact] .t{grid-column:1/-1}
 }
-@media(max-width:620px){
+/* no room beside the menu: page controls go in a bar at the bottom */
+@media(max-width:860px){
   body{grid-template-rows:auto minmax(0,1fr) auto}
+  .pager{position:static;justify-content:space-between;padding-inline:4vw;background:var(--field)}
+  .pager a{order:0;margin-inline:auto}
+}
+@media(max-width:620px){
   nav{gap:1.1rem;font-size:15px}
   .cvbar h2{font-size:1.1rem}
   .sheets{padding:.6rem}
@@ -164,7 +171,6 @@ figcaption{max-width:78ch}
   [id^=contact] figure{justify-content:center}
   [id^=contact] figure .v{flex:0 1 calc(92vw/var(--r))}
   [id^=contact] figcaption{min-height:0}
-  .pager{position:static;justify-content:space-between;padding-inline:4vw;background:var(--field)}
   .row:not(.parts){display:flex;flex-direction:column;flex:1 0 auto;gap:1.2rem}
   .row:not(.parts) figure{display:flex;flex-direction:column;flex:1 0 auto;gap:.5rem}
   .row .v{flex:1 0 11rem}

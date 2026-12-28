@@ -14,7 +14,11 @@
   let project = null, pages = [], now = -1;
   let part = 0, tall = 0;                   // how far into the current page, and the height that was measured at
 
-  const size = () => box.clientHeight + box.clientWidth / 1e5;
+  // On phones the document scrolls instead of the box (style.css has the same condition). Only the width
+  // counts as a change of size there: the height changes whenever the address bar slides away.
+  const phone = matchMedia('(max-width:620px) and (max-aspect-ratio:1/1),(max-height:500px)');
+  const view = () => phone.matches ? document.scrollingElement : box;
+  const size = () => phone.matches ? -box.clientWidth : box.clientHeight + box.clientWidth / 1e5;
   const address = (id, add) => {
     try { history[add ? 'pushState' : 'replaceState'](null, '', '#' + id); } catch {}
   };
@@ -30,7 +34,7 @@
     i = Math.max(0, Math.min(pages.length - 1, i));
     pages[i].scrollTop = 0;
     if (!smooth) { part = 0; tall = size(); }
-    box.scrollTo({ top: pages[i].offsetTop, behavior: smooth && !still ? 'smooth' : 'instant' });
+    view().scrollTo({ top: pages[i].offsetTop, behavior: smooth && !still ? 'smooth' : 'instant' });
     show(i, add);
   };
   const open = (page, add, smooth) => {             // go to any page, switching sets if needed
@@ -51,15 +55,18 @@
   const find = hash => all.find(p => '#' + p.id === hash);
   const goHash = () => { const p = location.hash ? find(location.hash) : all[0]; if (p && p !== pages[now]) open(p); };
 
-  box.addEventListener('scroll', () => {
+  const track = () => {
     if (size() !== tall) return;            // the window is changing size: the observer below puts things right
-    const mid = box.scrollTop + box.clientHeight / 2;
+    const v = view(), mid = v.scrollTop + v.clientHeight / 2;
     show(Math.max(0, pages.findLastIndex(p => p.offsetTop <= mid)));
-    part = (box.scrollTop - pages[now].offsetTop) / pages[now].offsetHeight;
-  }, { passive: true });
+    part = (v.scrollTop - pages[now].offsetTop) / pages[now].offsetHeight;
+  };
+  box.addEventListener('scroll', track, { passive: true });
+  addEventListener('scroll', track, { passive: true });
   new ResizeObserver(() => {                // keep the same place when the window changes size
+    if (size() === tall) return;
     tall = size();
-    box.scrollTo({ top: pages[now].offsetTop + part * pages[now].offsetHeight, behavior: 'instant' });
+    view().scrollTo({ top: pages[now].offsetTop + part * pages[now].offsetHeight, behavior: 'instant' });
   }).observe(box);
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
@@ -73,7 +80,7 @@
   addEventListener('keydown', e => {
     if (cv.open || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('video')) return;
     if (e.key === 'Escape' && project) { back.click(); e.preventDefault(); return; }
-    if (box.contains(e.target) || (e.key === ' ' && e.target.closest?.('button, a'))) return;
+    if (phone.matches || box.contains(e.target) || (e.key === ' ' && e.target.closest?.('button, a'))) return;
     const h = box.clientHeight, end = box.scrollHeight;
     const by = { ArrowDown: 80, ArrowUp: -80, PageDown: h * .9, PageUp: h * -.9, ' ': h * (e.shiftKey ? -.9 : .9), Home: -end, End: end }[e.key];
     if (!by) return;
@@ -81,6 +88,7 @@
     e.preventDefault();
   });
 
+  history.scrollRestoration = 'manual';
   goHash();
   if (now < 0) open(all[0]);
 

@@ -1,4 +1,4 @@
-/* Each .p fills the window and they scroll one after another; on phones they are as long as their content. rem scales with the window, and videos take whatever height the text leaves.
+/* Each .p fills the window and they scroll one after another; on phones (last block) they are as long as their content. rem scales with the window, and videos take whatever height the text leaves.
    Blue and red are the track colours in the lab videos: red = active, blue = passive. */
 :root{color-scheme:light dark;
   --bg:light-dark(#fff,#0f1014);--tint:light-dark(#ececea,#1a1b21);--ink:light-dark(#111216,#f1f1ef);--soft:light-dark(#50525b,#b3b5be);
@@ -121,7 +121,7 @@ figcaption{max-width:78ch}
 .num span{color:var(--blue)}
 
 /* Portrait windows and phones: stack, video first */
-@media(max-aspect-ratio:1/1){
+@media(max-aspect-ratio:1/1),(max-height:500px){
   html{font-size:clamp(14px,min(4.1vw,1.9vh),18px)}
   .p{padding-block:1.4rem}
   h1{font-size:3.1rem}h2{font-size:1.75rem;margin-bottom:.45em}.lead{font-size:1.35rem}.big{font-size:1.05rem}.hl{font-size:1.16rem}
@@ -156,31 +156,58 @@ figcaption{max-width:78ch}
   .pager a{margin-inline:auto}
 }
 @media(max-width:620px){
-  nav{gap:1.1rem;font-size:15px}
   .cvbar h2{font-size:1.1rem}
   .sheets{padding:.6rem}
-  .cell{--d:min(84vw,32dvh)}
-  .rig{min-height:7.8rem}
-  .t p{margin-bottom:.5em}
-  #contact figcaption{min-height:0}
-  .parts{grid-template-rows:5.5rem auto;column-gap:.6rem!important;row-gap:.4rem}
-  .parts figcaption{font-size:.87rem}
 }
-/* narrow phones: smaller outline pictures and titles, so all six entries fit */
-@media(max-width:480px) and (max-aspect-ratio:1/1){
-  .outline span{font-size:1.06rem}
-  .sketch,.outline li img{height:min(4.4rem,8.6dvh)}
-  .outline li a{gap:.8rem;padding:.5rem 0}
-  .start{gap:.8rem;padding:.5rem 0}
-}
-/* phones: pages take their natural length and videos the full width */
-@media(max-width:620px) and (max-aspect-ratio:1/1){
-  .p:not(#home){flex:none;height:auto;overflow:visible;padding-block:2rem}
-  #contact .side,#setup .side,.side,.row:not(.parts){display:flex;flex-direction:column;flex:none;gap:1.6rem}
-  .side figure,.row:not(.parts) figure,.lab{display:flex;flex-direction:column;flex:none;min-height:0;gap:.6rem}
+/* Phones, upright or sideways (site.js has the same condition): the document itself scrolls, so the
+   browser's address bar can slide away; sections are as long as their content and videos run edge to edge. */
+@media (max-width:620px) and (max-aspect-ratio:1/1),(max-height:500px){
+  html{height:auto;font-size:clamp(16px,4.2vw,17px);scroll-padding-top:48px;-webkit-text-size-adjust:100%}
+  body{display:block;height:auto;overflow:visible;font-size:1rem}
+  .bar{position:sticky;top:0;z-index:5;height:48px}
+  nav{width:100%;gap:.8rem;justify-content:space-between;font-size:1rem}
+  nav a{padding:.75rem 0 .5rem}
+  main{display:block;overflow:visible}
+  .pager{position:fixed;inset:auto 0 0;z-index:4;height:auto;min-height:0;padding:0;box-shadow:0 -1px 0 #fff5}
+  .pager a{flex:1;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));border-radius:0;background:var(--field);color:#fff;text-align:center}
+  .pager a::before{content:"\2190\00a0\00a0"}
+
+  .p{height:auto;overflow:visible;padding-block:2rem}
+  #home{min-height:calc(100svh - 48px)}
+  .p:last-of-type{min-height:calc(100svh - 48px)}
+  #deformable{padding-bottom:5rem}
+  h1{font-size:2.85rem}
+  .big{font-size:1rem}
+  .hl{font-size:1.1rem}
+  .note{font-size:.92rem}
+  .t p{margin-bottom:.7em}
+  .side,#contact .side,#setup .side,.row:not(.parts){display:flex;flex-direction:column;flex:none;gap:1.6rem}
+  .side figure,.row:not(.parts) figure,.lab{display:flex;flex-direction:column;flex:none;min-height:0;gap:.7rem}
   .side figcaption{padding-top:0}
+  #contact figcaption{min-height:0}
   .side .v,.side>.v,.side figure .v,.row .v{container-type:normal;display:block;flex:none;min-height:0}
-  .v>*{width:min(100%,calc(66dvh*var(--r)))}
-  .rig{flex:none;height:auto}
+  .v>*{width:min(100%,calc((100svh - 7rem)*var(--r)))}
+  .rig{flex:none;height:auto;max-width:30rem;min-height:0}
+  .parts{grid-template-rows:5.5rem auto;column-gap:.7rem!important;row-gap:.4rem}
+  .parts figcaption{font-size:.9rem;line-height:1.3}
   .tile{height:5.5rem}
+  .outline span{font-size:1.1rem}
+  .sketch,.outline li img{height:4.3rem}
+  .outline li a{gap:.8rem;padding:.6rem 0}
+  .start{gap:.8rem;padding:.6rem 0}
+  .mail,.in{display:inline-block;padding:.5rem 0}
+  #contact .t p{margin-bottom:.2em}
+}
+@media(max-width:620px) and (max-aspect-ratio:1/1){
+  .p[data-project] .v{margin-inline:-4vw}
+  .v>*{margin-inline:auto}
+  #home{justify-content:space-between;padding-block:1.6rem 1.2rem}
+  .cell{--d:min(88vw,46svh);margin-top:0}
+}
+@media(max-height:500px){
+  #home{flex-direction:row;align-items:center;gap:2rem;padding-block:1rem}
+  .lead{font-size:1.2rem}
+  .intro{flex:1}
+  h1{font-size:2.5rem}
+  .cell{--d:min(44vw,calc(100svh - 48px - 2.5rem));margin:0}
 }

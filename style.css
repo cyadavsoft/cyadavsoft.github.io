@@ -109,8 +109,9 @@ figcaption{max-width:78ch}
 .outline img{object-fit:cover;background:#0c0c0e}
 .outline a:hover span,.outline a:focus-visible span{text-decoration:underline;text-decoration-thickness:2px}
 .outline span{font-size:1.45rem;font-weight:600;line-height:1.25;text-wrap:balance}
-.start{min-height:0;display:flex;flex-direction:column;gap:.9rem}
-.sketch{flex:1 1 0;min-height:0;display:grid;place-items:center;padding:.8rem;background:var(--bg)}
+.start{min-height:0;display:flex;flex-direction:column;gap:.6rem;padding:1.1rem 1.2rem .8rem;background:var(--bg)}
+.start span{order:-1;text-align:right}
+.sketch{flex:1 1 0;min-height:0}
 .sketch svg{display:block;width:100%;height:100%;font:550 19px Archivo,sans-serif}
 .outline ol{min-height:0;list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(5,minmax(0,1fr));counter-reset:n;border-top:1px solid var(--rule)}
 .outline li{min-height:0;border-bottom:1px solid var(--rule);counter-increment:n}
@@ -137,8 +138,9 @@ figcaption{max-width:78ch}
   .intro{width:auto}
   .outline{flex:0 1 auto;display:block}
   .outline span{font-size:1.2rem}
-  .start{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--rule)}
-  .sketch{padding:.3rem}.sketch svg{font-size:0}
+  .start{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--rule);background:none}
+  .start span{order:0;text-align:left}
+  .sketch{padding:.3rem;background:var(--bg)}.sketch svg{font-size:0}
   .sketch,.outline li img{width:auto;height:min(5.4rem,9.5dvh);aspect-ratio:3/2}
   .outline ol{display:block}
   .outline li a{height:auto;gap:1.1rem;grid-template-columns:auto 1rem 1fr}
@@ -169,4 +171,11 @@ figcaption{max-width:78ch}
   .lab{flex:1 0 auto}
   .parts{grid-template-rows:5.5rem auto;column-gap:.6rem!important;row-gap:.4rem}
   .parts figcaption{font-size:.87rem}
+}
+/* narrow phones: smaller outline pictures and titles, so all six entries fit */
+@media(max-width:480px) and (max-aspect-ratio:1/1){
+  .outline span{font-size:1.06rem}
+  .sketch,.outline li img{height:min(4.4rem,8.6dvh)}
+  .outline li a{gap:.8rem;padding:.5rem 0}
+  .start{gap:.8rem;padding:.5rem 0}
 }

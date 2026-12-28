@@ -96,6 +96,7 @@ figcaption{max-width:78ch}
 .cell>*{width:100%;height:100%;object-fit:cover;transform:scale(1.07)}
 #heroToggle{position:absolute;right:max(4vw,20px);bottom:1.4rem;z-index:3;min-height:44px;padding:0 1.2rem;border:0;border-radius:99px;background:#111216;color:#fff;font-weight:550;font-size:.95rem}
 .mail{font-size:2.6rem;font-weight:600;letter-spacing:-.015em}
+.in{font-size:1.25rem;font-weight:600}
 /* last page: contact details, photo and steam engine, with the captions on one line */
 [id^=contact] .side{gap:2.4rem}
 [id^=contact] .v{align-content:end}

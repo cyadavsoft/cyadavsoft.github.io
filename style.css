@@ -103,15 +103,21 @@ figcaption{max-width:78ch}
 [id^=contact] figcaption{min-height:5.6em}
 [id^=contact] .mail{font-size:1.95rem}
 
-/* research outline, and the same numbers on the project pages */
-.outline{display:grid;grid-template-columns:1fr 2.4fr;gap:3.2rem}
-.outline h2{font-size:3.4rem;margin:.45rem 0 0}
-.outline ol{list-style:none;margin:0;padding:0;counter-reset:n}
-.outline a{display:grid;grid-template-columns:2.6rem 1fr;align-items:baseline;padding:1.15rem 0;border-bottom:1px solid var(--rule);font-size:1.75rem;font-weight:600;line-height:1.25;text-wrap:balance;text-decoration:none}
-.outline a::before{content:"";color:var(--blue)}
-.outline li{counter-increment:n}
-.outline li a::before{content:counter(n)}
-.outline a:hover,.outline a:focus-visible{color:var(--blue)}
+/* research outline; the project pages carry the same numbers */
+.outline{flex:0 1 37rem;min-height:0;display:grid;grid-template-columns:10fr 17fr;grid-template-rows:minmax(0,1fr);gap:3.2rem}
+.outline a{text-decoration:none}
+.outline img{object-fit:cover;background:#0c0c0e}
+.outline a:hover span,.outline a:focus-visible span{text-decoration:underline;text-decoration-thickness:2px}
+.outline span{font-size:1.45rem;font-weight:600;line-height:1.25;text-wrap:balance}
+.start{min-height:0;display:flex;flex-direction:column;gap:.9rem}
+.sketch{flex:1 1 0;min-height:0;display:grid;place-items:center;padding:.8rem;background:var(--bg)}
+.sketch svg{display:block;width:100%;height:100%;font:550 19px Archivo,sans-serif}
+.outline ol{min-height:0;list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(5,minmax(0,1fr));counter-reset:n;border-top:1px solid var(--rule)}
+.outline li{min-height:0;border-bottom:1px solid var(--rule);counter-increment:n}
+.outline li a{height:100%;display:grid;grid-template-columns:10rem 1.4rem 1fr;grid-template-rows:minmax(0,1fr);gap:1.3rem;align-items:center;padding:.6rem 0}
+.outline li a::before{content:counter(n);order:1;font-size:1.45rem;font-weight:600;color:var(--blue)}
+.outline li img{width:100%;height:100%;min-height:0}
+.outline li span{order:2}
 .num{display:grid;grid-template-columns:auto 1fr;column-gap:.55em}
 .num span{color:var(--blue)}
 
@@ -129,9 +135,13 @@ figcaption{max-width:78ch}
   .parts{grid-template-rows:6rem auto;column-gap:.6rem!important}
   .parts figcaption{font-size:.87rem}
   .intro{width:auto}
-  .outline{display:block}
-  .outline h2{font-size:2.3rem;margin:0 0 .5em}
-  .outline a{grid-template-columns:1.9rem 1fr;padding:.95rem 0;font-size:1.3rem}
+  .outline{flex:0 1 auto;display:block}
+  .outline span{font-size:1.2rem}
+  .start{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--rule)}
+  .sketch{padding:.3rem}.sketch svg{font-size:0}
+  .sketch,.outline li img{width:auto;height:min(5.4rem,9.5dvh);aspect-ratio:3/2}
+  .outline ol{display:block}
+  .outline li a{height:auto;gap:1.1rem;grid-template-columns:auto 1rem 1fr}
   #home{justify-content:flex-start;gap:1rem}
   .clip{position:static;overflow:visible}
   .cell{--d:min(84vw,42dvh);position:relative;right:auto;top:auto;transform:none;margin:1rem auto 0;flex:none}

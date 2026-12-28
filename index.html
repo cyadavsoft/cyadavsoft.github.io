@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..115,400..700;1,100,400&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="bar">
@@ -45,18 +45,16 @@
   </div>
 </section>
 <section class="p tint" id="research">
+  <h2>Research</h2>
   <div class="outline">
-    <h2>Research</h2>
-    <div>
-      <a href="#setup">Experimental setup</a>
-      <ol>
-        <li><a href="#glass">Activity enhances heterogeneous dynamics in 2D granular glasses</a></li>
-        <li><a href="#ellipses">Ellipses that move sideways pair up</a></li>
-        <li><a href="#intruder">A moving intruder combs order into a crowd</a></li>
-        <li><a href="#rice">Shaken rice forms an active smectic</a></li>
-        <li><a href="#deformable">Deformable boundaries introduce long&#8209;range interactions</a></li>
-      </ol>
-    </div>
+    <a class="start" href="#setup"><div class="sketch"><svg viewBox="14 0 482 376" aria-hidden="true"><use href="#rig"/></svg></div><span>Experimental setup</span></a>
+    <ol>
+      <li><a href="#glass"><img src="img/outline-glass.jpg" alt=""><span>Activity enhances heterogeneous dynamics in 2D granular glasses</span></a></li>
+      <li><a href="#ellipses"><img src="media/ellipses-dimer.jpg" alt=""><span>Ellipses that move sideways pair up</span></a></li>
+      <li><a href="#intruder"><img src="media/intruder.jpg" alt="" style="object-position:50% 85%"><span>A moving intruder combs order into a crowd</span></a></li>
+      <li><a href="#rice"><img src="media/rice.jpg" alt=""><span>Shaken rice forms an active smectic</span></a></li>
+      <li><a href="#deformable"><img src="img/outline-deformable.jpg" alt=""><span>Deformable boundaries introduce long&#8209;range interactions</span></a></li>
+    </ol>
   </div>
 </section>
 <section class="p " id="setup">
@@ -67,6 +65,7 @@
   <div class="side" style="--c:13fr 10fr">
     <div class="lab">
       <svg class="rig" viewBox="0 0 560 380" role="img" aria-label="Side view of the setup: a camera looks down on a shallow cell of blue passive discs standing on a central leg and red active discs tilted on an off-centre leg, which a shaker vibrates vertically at 7.5 g">
+        <g id="rig">
         <g fill="none" stroke="currentColor" stroke-width="2">
           <rect x="250" y="8" width="60" height="30" rx="4" fill="currentColor"/>
           <path d="M262 38h36l10 18h-56z" fill="currentColor"/>
@@ -83,6 +82,7 @@
         <rect x="200" y="292" width="160" height="76" rx="8" fill="currentColor"/>
         <text x="280" y="338" text-anchor="middle" fill="var(--bg)">Shaker</text>
         <g fill="currentColor"><text x="322" y="30">Camera</text><text x="20" y="238">7.5 g</text><text x="322" y="226">Gap about 8%</text><text x="322" y="249">of particle size</text></g>
+        </g>
       </svg>
       <div class="row parts" style="--n:3">
     <figure><div class="tile"><img src="img/particle-passive.jpg" width="520" height="254" alt="3D models of a small and a large disc, each with one central leg"></div><figcaption><b>Passive discs.</b> No preferred direction.</figcaption></figure>
@@ -199,6 +199,6 @@
     <img src="img/cv-2.png" width="1800" height="2546" loading="lazy" alt="CV page 2: science workshops, interests and activities, and referees. The download has the full text.">
   </div>
 </dialog>
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>
